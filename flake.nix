@@ -87,18 +87,18 @@
 
             buildPhase = ''
               export HOME=$TMPDIR
-              export BUN_INSTALL_CACHE_DIR=$out
-              bun install --frozen-lockfile --ignore-scripts --no-save
-              find node_modules -type f -exec grep -q '#!/usr/bin/env' {} \; -exec sed -i '1s|.*|#!${pkgs.bun}/bin/bun|' {} + || true
+              bun install --frozen-lockfile --ignore-scripts
+              mkdir -p $out
+              cp -r node_modules $out/node_modules
             '';
 
             outputHashMode = "recursive";
             # outputHash = "sha256-AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA="; # Temporary dummy hash
             outputHash =
               if system == "x86_64-linux" then
-                "sha256-X+IFOC30rfEfIw0T9QWHBK0yV84ZEd1lkayyLh7VW+s="
+                "sha256-g/piIviTOdIANzVGHwQHfrKYsY3wBvDyw5t0zMkDt0Q="
               else
-                "sha256-6OHw996pFrVANwGzWWLJo0nG63qFd3BCTl+wnLRyGxg=";
+                "sha256-0IWnHr4t1iFoi7jqIGjcaoijF4PSne7PskJ3D6pygU4=";
           };
 
           appBuild = pkgs.stdenv.mkDerivation {
@@ -115,13 +115,9 @@
               export HOME=$TMPDIR
               export LD_LIBRARY_PATH="${pkgs.stdenv.cc.cc.lib}/lib:${pkgs.udev}/lib:$LD_LIBRARY_PATH"
 
-              mkdir -p $TMPDIR/bun-cache
-              cp -r ${bunDeps}/* $TMPDIR/bun-cache/
-              export BUN_INSTALL_CACHE_DIR=$TMPDIR/bun-cache
-
-              bun install --offline --frozen-lockfile --ignore-scripts
+              cp -r ${bunDeps}/node_modules ./node_modules
+              chmod -R u+w ./node_modules
               find node_modules -type f -exec grep -q '#!/usr/bin/env' {} \; -exec sed -i '1s|.*|#!${pkgs.bun}/bin/bun|' {} + || true
-
               bun run --bun build
             '';
 
