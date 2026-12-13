@@ -96,7 +96,7 @@
             # outputHash = "sha256-AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA="; # Temporary dummy hash
             outputHash =
               if system == "x86_64-linux" then
-                "sha256-dmbuky0NYJjOQIU2a1a/iZ0F0LkRwHtRVa8JA9suRx4="
+                "sha256-X+IFOC30rfEfIw0T9QWHBK0yV84ZEd1lkayyLh7VW+s="
               else
                 "sha256-6OHw996pFrVANwGzWWLJo0nG63qFd3BCTl+wnLRyGxg=";
           };
