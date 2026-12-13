@@ -123,7 +123,7 @@
 
             installPhase = ''
               mkdir -p $out
-              cp -r build node_modules package.json drizzle.config.ts $out/
+              cp -r build node_modules package.json drizzle.config.ts src $out/
             '';
           };
         in
